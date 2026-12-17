@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- All app data lives in one browser localStorage document managed by `src/lib/store.ts` (useSyncExternalStore); there is no backend. Why: the owner asked for local storage only.
+- Business rules (totals, validation, order status transitions, stats) are pure functions in `src/lib/booking.ts`, tested in `src/test/`. Why: keeps rules testable apart from the UI.
+- Role areas are layout routes (`/client`, `/admin`) wrapped in `AppShell`, which guards by role after hydration. Why: session is only readable in the browser.
+- The app is dark-only: `:root` carries the dark palette in `src/styles.css`. Why: owner requirement.

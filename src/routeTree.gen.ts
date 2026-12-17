@@ -10,33 +10,155 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdminRouteImport } from './routes/admin'
+import { Route as ClientRouteImport } from './routes/client'
+import { Route as AdminIndexRouteImport } from './routes/admin.index'
+import { Route as AdminBandRouteImport } from './routes/admin.band'
+import { Route as AdminPesananRouteImport } from './routes/admin.pesanan'
+import { Route as ClientIndexRouteImport } from './routes/client.index'
+import { Route as ClientCariRouteImport } from './routes/client.cari'
+import { Route as ClientPesananRouteImport } from './routes/client.pesanan'
+import { Route as ClientBandBandIdRouteImport } from './routes/client.band.$bandId'
+import { Route as ClientBandBandIdPesanRouteImport } from './routes/client.band.$bandId_.pesan'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ClientRoute = ClientRouteImport.update({
+  id: '/client',
+  path: '/client',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminIndexRoute = AdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminBandRoute = AdminBandRouteImport.update({
+  id: '/band',
+  path: '/band',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminPesananRoute = AdminPesananRouteImport.update({
+  id: '/pesanan',
+  path: '/pesanan',
+  getParentRoute: () => AdminRoute,
+} as any)
+const ClientIndexRoute = ClientIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => ClientRoute,
+} as any)
+const ClientCariRoute = ClientCariRouteImport.update({
+  id: '/cari',
+  path: '/cari',
+  getParentRoute: () => ClientRoute,
+} as any)
+const ClientPesananRoute = ClientPesananRouteImport.update({
+  id: '/pesanan',
+  path: '/pesanan',
+  getParentRoute: () => ClientRoute,
+} as any)
+const ClientBandBandIdRoute = ClientBandBandIdRouteImport.update({
+  id: '/band/$bandId',
+  path: '/band/$bandId',
+  getParentRoute: () => ClientRoute,
+} as any)
+const ClientBandBandIdPesanRoute = ClientBandBandIdPesanRouteImport.update({
+  id: '/band/$bandId_/pesan',
+  path: '/band/$bandId/pesan',
+  getParentRoute: () => ClientRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRouteWithChildren
+  '/client': typeof ClientRouteWithChildren
+  '/admin/band': typeof AdminBandRoute
+  '/admin/pesanan': typeof AdminPesananRoute
+  '/client/cari': typeof ClientCariRoute
+  '/client/pesanan': typeof ClientPesananRoute
+  '/admin/': typeof AdminIndexRoute
+  '/client/': typeof ClientIndexRoute
+  '/client/band/$bandId': typeof ClientBandBandIdRoute
+  '/client/band/$bandId/pesan': typeof ClientBandBandIdPesanRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/admin/band': typeof AdminBandRoute
+  '/admin/pesanan': typeof AdminPesananRoute
+  '/client/cari': typeof ClientCariRoute
+  '/client/pesanan': typeof ClientPesananRoute
+  '/admin': typeof AdminIndexRoute
+  '/client': typeof ClientIndexRoute
+  '/client/band/$bandId': typeof ClientBandBandIdRoute
+  '/client/band/$bandId/pesan': typeof ClientBandBandIdPesanRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/admin': typeof AdminRouteWithChildren
+  '/client': typeof ClientRouteWithChildren
+  '/admin/band': typeof AdminBandRoute
+  '/admin/pesanan': typeof AdminPesananRoute
+  '/client/cari': typeof ClientCariRoute
+  '/client/pesanan': typeof ClientPesananRoute
+  '/admin/': typeof AdminIndexRoute
+  '/client/': typeof ClientIndexRoute
+  '/client/band/$bandId': typeof ClientBandBandIdRoute
+  '/client/band/$bandId_/pesan': typeof ClientBandBandIdPesanRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/admin'
+    | '/client'
+    | '/admin/band'
+    | '/admin/pesanan'
+    | '/client/cari'
+    | '/client/pesanan'
+    | '/admin/'
+    | '/client/'
+    | '/client/band/$bandId'
+    | '/client/band/$bandId/pesan'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/admin/band'
+    | '/admin/pesanan'
+    | '/client/cari'
+    | '/client/pesanan'
+    | '/admin'
+    | '/client'
+    | '/client/band/$bandId'
+    | '/client/band/$bandId/pesan'
+  id:
+    | '__root__'
+    | '/'
+    | '/admin'
+    | '/client'
+    | '/admin/band'
+    | '/admin/pesanan'
+    | '/client/cari'
+    | '/client/pesanan'
+    | '/admin/'
+    | '/client/'
+    | '/client/band/$bandId'
+    | '/client/band/$bandId_/pesan'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdminRoute: typeof AdminRouteWithChildren
+  ClientRoute: typeof ClientRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +170,116 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/client': {
+      id: '/client'
+      path: '/client'
+      fullPath: '/client'
+      preLoaderRoute: typeof ClientRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/': {
+      id: '/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/band': {
+      id: '/admin/band'
+      path: '/band'
+      fullPath: '/admin/band'
+      preLoaderRoute: typeof AdminBandRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/pesanan': {
+      id: '/admin/pesanan'
+      path: '/pesanan'
+      fullPath: '/admin/pesanan'
+      preLoaderRoute: typeof AdminPesananRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/client/': {
+      id: '/client/'
+      path: '/'
+      fullPath: '/client/'
+      preLoaderRoute: typeof ClientIndexRouteImport
+      parentRoute: typeof ClientRoute
+    }
+    '/client/cari': {
+      id: '/client/cari'
+      path: '/cari'
+      fullPath: '/client/cari'
+      preLoaderRoute: typeof ClientCariRouteImport
+      parentRoute: typeof ClientRoute
+    }
+    '/client/pesanan': {
+      id: '/client/pesanan'
+      path: '/pesanan'
+      fullPath: '/client/pesanan'
+      preLoaderRoute: typeof ClientPesananRouteImport
+      parentRoute: typeof ClientRoute
+    }
+    '/client/band/$bandId': {
+      id: '/client/band/$bandId'
+      path: '/band/$bandId'
+      fullPath: '/client/band/$bandId'
+      preLoaderRoute: typeof ClientBandBandIdRouteImport
+      parentRoute: typeof ClientRoute
+    }
+    '/client/band/$bandId_/pesan': {
+      id: '/client/band/$bandId_/pesan'
+      path: '/band/$bandId/pesan'
+      fullPath: '/client/band/$bandId/pesan'
+      preLoaderRoute: typeof ClientBandBandIdPesanRouteImport
+      parentRoute: typeof ClientRoute
+    }
   }
 }
 
+interface AdminRouteChildren {
+  AdminBandRoute: typeof AdminBandRoute
+  AdminPesananRoute: typeof AdminPesananRoute
+  AdminIndexRoute: typeof AdminIndexRoute
+}
+
+const AdminRouteChildren: AdminRouteChildren = {
+  AdminBandRoute: AdminBandRoute,
+  AdminPesananRoute: AdminPesananRoute,
+  AdminIndexRoute: AdminIndexRoute,
+}
+
+const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
+
+interface ClientRouteChildren {
+  ClientCariRoute: typeof ClientCariRoute
+  ClientPesananRoute: typeof ClientPesananRoute
+  ClientIndexRoute: typeof ClientIndexRoute
+  ClientBandBandIdRoute: typeof ClientBandBandIdRoute
+  ClientBandBandIdPesanRoute: typeof ClientBandBandIdPesanRoute
+}
+
+const ClientRouteChildren: ClientRouteChildren = {
+  ClientCariRoute: ClientCariRoute,
+  ClientPesananRoute: ClientPesananRoute,
+  ClientIndexRoute: ClientIndexRoute,
+  ClientBandBandIdRoute: ClientBandBandIdRoute,
+  ClientBandBandIdPesanRoute: ClientBandBandIdPesanRoute,
+}
+
+const ClientRouteWithChildren =
+  ClientRoute._addFileChildren(ClientRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdminRoute: AdminRouteWithChildren,
+  ClientRoute: ClientRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
